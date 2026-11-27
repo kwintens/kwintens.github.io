@@ -39,12 +39,13 @@
           <p class="eyebrow">Mijn hobbyproject · Slim energiebeheer</p>
           <h1>Meer inzicht in energie thuis.</h1>
           <p>
-            Ik bouwde een eigen dashboard dat de energiestromen in huis overzichtelijk samenbrengt.
-            Je ziet onder meer de opbrengst van de zonnepanelen, het verbruik, de thuisbatterij
-            en de status van de airco’s.
+            Ik bouwde een eigen systeem dat metingen van zonnepanelen, de thuisbatterij,
+            het elektriciteitsnet en de airco’s verzamelt. Python verwerkt die gegevens,
+            maakt voorspellingen en kan de airco’s automatisch aanpassen aan de beschikbare
+            zonne-energie en de temperatuur in huis.
           </p>
           <div class="tag-list">
-            <span>Zonnepanelen</span><span>Thuisbatterij</span><span>Airco-sturing</span><span>Live inzicht</span>
+            <span>Python</span><span>Flask</span><span>MQTT</span><span>Modbus TCP</span><span>IoT</span>
           </div>
           <div class="detail-actions">
             <a class="text-link" href="index.html">← Terug naar start</a>
@@ -125,6 +126,94 @@
               <p>Stel een tijdschema in om de airco’s ’s nachts automatisch uit te schakelen.</p>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section class="detail-section section-wrap" aria-labelledby="hobby-techniek">
+        <div class="detail-section-heading">
+          <div>
+            <p class="eyebrow">Achter de schermen</p>
+            <h2 id="hobby-techniek">Hoe werkt de techniek?</h2>
+          </div>
+          <p>
+            Verschillende apparaten en diensten leveren gegevens aan. Python brengt die samen,
+            bewaart een korte geschiedenis en gebruikt de actuele situatie voor de automatische sturing.
+          </p>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <span class="detail-card-label">Backend · Python &amp; Flask</span>
+            <h3>Een centrale plek voor data en bediening</h3>
+            <p>
+              De Python-app draait lokaal als webserver met Flask. Die biedt onder meer API-routes
+              voor de actuele meetgegevens, grafiekdata en airco-bediening. De metingen en instellingen
+              worden in het geheugen samengebracht; een logboek houdt recente systeemgebeurtenissen bij.
+            </p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-card-label">Energiemeting · Modbus TCP</span>
+            <h3>Omvormers en meter uitlezen</h3>
+            <p>
+              De app leest via het lokale netwerk registers van de omvormers en de energiemeter uit.
+              De Modbus-service pollt ongeveer elke seconde. Registerwaarden worden omgerekend naar
+              bruikbare waarden, zoals vermogen en het laadpercentage van de batterij. Ongeveer elke
+              vijf minuten wordt een meetpunt aan de geschiedenis toegevoegd.
+            </p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-card-label">Berichten · MQTT</span>
+            <h3>Kleine sensormetingen doorgeven</h3>
+            <p>
+              MQTT is een licht berichtenprotocol voor IoT. De Python-service gebruikt Paho MQTT
+              om verbinding te maken met een broker op het lokale systeem en luistert naar de topics
+              <code>temperatuur</code> en <code>vochtigheid</code>. Binnenkomende waarden worden als
+              DHT11-temperatuur en -luchtvochtigheid beschikbaar gemaakt voor de rest van de app.
+            </p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-card-label">Automatisatie · Tuya &amp; Python</span>
+            <h3>Airco’s afstemmen op energie en comfort</h3>
+            <p>
+              TinyTuya leest de status van de airco’s uit en stuurt instellingen zoals aan/uit,
+              modus, doeltemperatuur en ventilatorsnelheid. De automatische regeling controleert
+              ongeveer elke vijf seconden de temperatuur, zonneproductie, netafname en batterijstatus.
+              Ze kan stapsgewijs koelen of verwarmen, rekening houden met een ingestelde temperatuur
+              en de airco’s volgens een nachtvenster uitschakelen.
+            </p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-card-label">Voorspellingen · Web-API’s</span>
+            <h3>Weer, zonne-opbrengst en batterij</h3>
+            <p>
+              De app haalt weersverwachtingen op bij Open-Meteo en zonneproductieprognoses bij
+              Forecast.Solar. Die gegevens worden periodiek vernieuwd en gecombineerd met de echte
+              metingen. De grafiek toont live waarden en een berekende verwachting; het systeem leert
+              bovendien correctiefactoren voor zonne-opbrengst en batterijrendement uit eerdere data.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="detail-reflection section-wrap" aria-labelledby="hobby-esp32">
+        <div>
+          <p class="eyebrow">Extra IoT-proef</p>
+          <h2 id="hobby-esp32">ESP32 en MicroPython</h2>
+        </div>
+        <div>
+          <p>
+            Naast de energie-app bevat de code ook firmware voor een ESP32. Die is geschreven in
+            MicroPython en gebruikt Wi-Fi om via MQTT metingen van een pH-sensor en een ultrasone
+            afstandssensor te publiceren. <code>umqttsimple.py</code> is de compacte MQTT-client
+            die op de microcontroller draait; <code>boot.py</code> verzorgt onder meer de verbinding
+            en het periodiek versturen van meetwaarden.
+          </p>
+          <p>
+            Dit is een afzonderlijke sensoropstelling: de ESP32 publiceert op de topics
+            <code>esp/phmeter</code> en <code>esp/ultrasoonsensor</code>, terwijl de MQTT-service
+            van het energie-dashboard luistert naar <code>temperatuur</code> en
+            <code>vochtigheid</code>. Op basis van deze code worden de pH- en afstandsmetingen
+            dus nog niet in het energie-dashboard getoond.
+          </p>
         </div>
       </section>
 

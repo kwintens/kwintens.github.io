@@ -157,6 +157,14 @@ h1 {
   font-size: 16px;
 }
 
+.hero-focus {
+  margin: 20px 0 0;
+  color: var(--blue-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
 .hero-actions {
   display: flex;
   align-items: center;
@@ -376,6 +384,124 @@ h2 {
   margin-bottom: 0;
   color: var(--muted);
   font-size: 13px;
+}
+
+.projects-section {
+  padding-block: 68px 74px;
+  background: var(--soft);
+}
+
+.projects-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 30px;
+}
+
+.projects-heading .eyebrow {
+  margin-bottom: 16px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.project-card h3 {
+  margin-bottom: 17px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.project-facts {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.project-facts dt {
+  color: var(--blue-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-facts dd {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.project-link {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.github-projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 18px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.github-projects .eyebrow {
+  margin-bottom: 8px;
+}
+
+.github-projects h3 {
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+
+.github-projects > div:first-child p {
+  max-width: 600px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.github-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.github-project-links a {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.github-project-links a:hover {
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+
+.github-project-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
 }
 
 .tag-list {
@@ -931,36 +1057,364 @@ h2 {
 }
 
 .technical-section {
-  display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-  align-items: center;
-  gap: 48px;
   padding-block: 50px 58px;
   border-top: 1px solid var(--line);
 }
 
-.technical-section .eyebrow {
+@keyframes skills-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.skills-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.skills-heading .eyebrow {
   margin-bottom: 12px;
 }
 
-.technical-section h2 {
+.skills-heading h2 {
   font-size: clamp(29px, 3.2vw, 38px);
 }
 
-.focus-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
+.skills-intro {
+  margin: 14px 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.skills-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.focus-list li {
-  padding: 6px 10px;
+.skills-overview li {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
   border: 1px solid var(--line);
-  color: #45515b;
+  background: var(--soft);
+}
+
+.skills-overview strong {
   font-size: 12px;
+}
+
+.skills-overview span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.skills-pause {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.skills-pause:hover {
+  border-color: var(--blue);
+}
+
+.skills-carousel {
+  overflow: hidden;
+  padding-block: 4px 12px;
+}
+
+.skills-track {
+  display: flex;
+  width: max-content;
+}
+
+.skills-carousel.is-ready .skills-track {
+  animation: skills-scroll 42s linear infinite;
+}
+
+.skills-carousel.is-paused .skills-track,
+.skills-carousel:hover .skills-track,
+.skills-carousel:focus-within .skills-track {
+  animation-play-state: paused;
+}
+
+.skills-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.skills-group[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.skill-button {
+  display: flex;
+  width: 132px;
+  min-height: 126px;
+  flex: 0 0 132px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.skill-button:hover,
+.skill-button:focus-visible {
+  border-color: var(--blue);
+  box-shadow: 0 8px 20px rgba(79, 131, 173, 0.12);
+  transform: translateY(-2px);
+}
+
+.skill-button:focus-visible,
+.skills-pause:focus-visible,
+.skill-dialog-close:focus-visible {
+  outline: 3px solid var(--blue-dark);
+  outline-offset: 3px;
+}
+
+.skill-button img {
+  display: block;
+  width: 96px;
+  height: 66px;
+  object-fit: contain;
+}
+
+.skills-github {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 20px;
+  padding: 20px 22px;
+  background: var(--blue-pale);
+}
+
+.skills-github h3 {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.skills-github p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.skill-dialog {
+  position: relative;
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 34px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(23, 25, 28, 0.2);
+}
+
+.skill-dialog:not([open]) {
+  display: none;
+}
+
+.skill-dialog[open] {
+  display: grid;
+}
+
+.skill-dialog::backdrop {
+  background: rgba(23, 25, 28, 0.56);
+}
+
+.skill-dialog-image {
+  display: block;
+  width: 100%;
+  height: 90px;
+  object-fit: contain;
+}
+
+.skill-dialog .eyebrow {
+  margin-bottom: 8px;
+}
+
+.skill-dialog h2 {
+  margin-bottom: 9px;
+  font-size: 26px;
+}
+
+.skill-dialog-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.skill-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 11px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.resume-page {
+  page: resume;
+}
+
+.resume-main {
+  width: min(940px, calc(100% - 64px));
+  margin: 34px auto 58px;
+}
+
+.resume-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.resume-sheet {
+  padding: 40px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.resume-header {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--blue);
+}
+
+.resume-photo {
+  display: block;
+  width: 120px;
+  height: 140px;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.resume-header .eyebrow {
+  margin-bottom: 8px;
+}
+
+.resume-header h1 {
+  margin-bottom: 6px;
+  font-size: clamp(32px, 4vw, 46px);
+}
+
+.resume-role {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.resume-email {
+  color: var(--blue-dark);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.resume-profile {
+  padding-block: 22px;
+}
+
+.resume-profile h2,
+.resume-section h2 {
+  margin-bottom: 10px;
+  color: var(--blue-dark);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.resume-profile p,
+.resume-section p,
+.resume-list {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.resume-profile p {
+  max-width: 760px;
+  margin: 0;
+}
+
+.resume-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.resume-section + .resume-section {
+  margin-top: 22px;
+}
+
+.resume-entry {
+  margin-bottom: 15px;
+  break-inside: avoid;
+}
+
+.resume-entry:last-child {
+  margin-bottom: 0;
+}
+
+.resume-date {
+  margin-bottom: 3px;
+  color: var(--blue-dark) !important;
+  font-size: 10px !important;
+  font-weight: 700;
+}
+
+.resume-entry h3 {
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.resume-entry p:last-child {
+  margin: 0;
+}
+
+.resume-list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 17px;
+}
+
+.resume-sidebar .resume-section > p {
+  margin-bottom: 6px;
 }
 
 .contact-section {
@@ -981,6 +1435,15 @@ h2 {
   margin-bottom: 25px;
   color: var(--muted);
   font-size: 14px;
+}
+
+.contact-cv-link {
+  display: inline-block;
+  margin-left: 18px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .button-light {
@@ -1113,14 +1576,60 @@ h2 {
     border: 0;
   }
 
-  .technical-section {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .skills-section {
     padding-block: 46px;
+  }
+
+  .skills-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .skills-github {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .skills-overview {
+    grid-template-columns: 1fr;
   }
 
   .experience-section {
     padding-block: 65px;
+  }
+
+  .projects-section {
+    padding-block: 55px 60px;
+  }
+
+  .projects-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 25px;
+  }
+
+  .project-grid,
+  .github-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .github-project-note {
+    grid-column: auto;
+  }
+
+  .resume-main {
+    width: min(100% - 40px, 940px);
+  }
+
+  .resume-sheet {
+    padding: 28px;
+  }
+
+  .resume-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .experience-heading {
@@ -1136,6 +1645,61 @@ h2 {
 
   .contact-section {
     padding-block: 73px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skill-dialog {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 28px 24px;
+  }
+
+  .skill-dialog-image {
+    width: 82px;
+    height: 64px;
+  }
+
+  .resume-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .resume-sheet {
+    padding: 22px;
+  }
+
+  .resume-header {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .resume-photo {
+    width: 82px;
+    height: 100px;
+  }
+
+  .resume-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-pause {
+    display: none;
+  }
+
+  .skills-carousel {
+    overflow-x: auto;
+  }
+
+  .skills-carousel.is-ready .skills-track {
+    animation: none;
+  }
+
+  .skills-group[aria-hidden="true"] {
+    display: none;
   }
 }
 
@@ -1200,5 +1764,85 @@ h2 {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+@page resume {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  body.resume-page {
+    background: #fff;
+    color: #17283a;
+    font-size: 10px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-page .site-header,
+  .resume-page .site-footer,
+  .resume-page .resume-actions {
+    display: none !important;
+  }
+
+  .resume-main {
+    width: auto;
+    margin: 0;
+  }
+
+  .resume-sheet {
+    padding: 0;
+    border: 0;
+  }
+
+  .resume-header {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: 14px;
+  }
+
+  .resume-photo {
+    width: 88px;
+    height: 104px;
+  }
+
+  .resume-header h1 {
+    font-size: 30px;
+  }
+
+  .resume-role {
+    font-size: 12px;
+  }
+
+  .resume-profile {
+    padding-block: 14px;
+  }
+
+  .resume-columns {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 24px;
+    padding-top: 14px;
+  }
+
+  .resume-section + .resume-section {
+    margin-top: 16px;
+  }
+
+  .resume-entry {
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+
+  .resume-section,
+  .resume-profile,
+  .resume-header {
+    break-inside: avoid;
+  }
+
+  .resume-page a {
+    color: inherit;
+    text-decoration: none;
   }
 }

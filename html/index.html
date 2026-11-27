@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Portfolio van Kwinten Stouffs, afgestudeerd in Internet of Things aan Howest en industriële elektriciteit aan VTI Ieper. Ervaring met beveiliging, netwerken en installaties."
+      content="Portfolio van Kwinten Stouffs, IoT-technieker met ervaring in netwerken, beveiliging, domotica, elektrische installaties en Python-projecten."
     >
+    <meta property="og:title" content="Kwinten Stouffs | IoT-technieker">
+    <meta property="og:description" content="Netwerken, beveiliging, domotica en IoT in de praktijk. Bekijk mijn projecten, ervaring en cv.">
+    <meta property="og:type" content="website">
     <title>Kwinten Stouffs | IoT-technieker</title>
     <link rel="stylesheet" href="../css/index.css">
   </head>
@@ -18,6 +21,7 @@
       </a>
       <nav class="main-nav" aria-label="Hoofdnavigatie">
         <a href="#ervaring">Ervaring</a>
+        <a href="#projecten">Projecten</a>
         <a href="#techniek">Techniek</a>
         <a href="Hobby.html">Hobby</a>
         <a class="nav-contact" href="#contact">Contact</a>
@@ -28,17 +32,18 @@
       <section class="hero section-wrap" id="home">
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> Afgestudeerd IoT-technieker</p>
-          <h1>Techniek.<br>In de praktijk.</h1>
+          <h1>IoT-technieker.<br>Techniek in de praktijk.</h1>
           <p class="hero-intro">
-            Ik ben afgestudeerd in Internet of Things aan Howest en industriële
-            elektriciteit aan VTI Ieper. Ik werk graag aan installaties, netwerken
-            en beveiliging: meten, bouwen en testen.
+            Ik combineer Internet of Things met industriële elektriciteit. Ik werk
+            graag praktisch aan netwerken, beveiliging en domotica: installeren,
+            configureren, meten en stap voor stap problemen oplossen.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#ervaring">Bekijk mijn ervaring <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="mailto:kwinten.stouffs@outlook.com">Stel me een vraag <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="Hobby.html">Mijn energieproject <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#projecten">Bekijk projecten <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="CV.html">Bekijk mijn cv <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="mailto:kwinten.stouffs@outlook.com">Contacteer mij <span aria-hidden="true">↗</span></a>
           </div>
+          <p class="hero-focus">Netwerken · beveiliging · KNX · Python &amp; IoT</p>
         </div>
         <aside class="hero-note" aria-label="Opleiding en profiel">
           <img class="howest-logo" src="../media/Logos/howest.png" alt="Howest">
@@ -150,28 +155,200 @@
         </div>
       </section>
 
-      <section class="technical-section section-wrap" id="techniek" aria-labelledby="techniek-titel">
-        <div>
-          <p class="eyebrow">Technische basis</p>
-          <h2 id="techniek-titel">Waar ik graag in duik.</h2>
+      <section class="projects-section" id="projecten" aria-labelledby="projecten-titel">
+        <div class="section-wrap">
+          <div class="section-heading projects-heading">
+            <div>
+              <p class="eyebrow">Geselecteerde praktijkvoorbeelden</p>
+              <h2 id="projecten-titel">Van opdracht naar oplossing.</h2>
+            </div>
+            <p class="heading-aside">Een korte samenvatting van mijn bijdrage, gebruikte techniek en resultaat.</p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <span class="detail-card-label">Eigen IoT-project · energiebeheer</span>
+              <h3>Energie meten en slim sturen</h3>
+              <dl class="project-facts">
+                <div>
+                  <dt>De uitdaging</dt>
+                  <dd>Productie, verbruik, batterij en airco-informatie op één plek samenbrengen.</dd>
+                </div>
+                <div>
+                  <dt>Mijn bijdrage</dt>
+                  <dd>Een lokaal dashboard en automatische aircoregeling gebouwd die meetwaarden en instellingen combineert.</dd>
+                </div>
+                <div>
+                  <dt>Techniek &amp; resultaat</dt>
+                  <dd>Python, Flask, Modbus TCP, MQTT en Tuya. Het dashboard toont energiedata en voorspellingen; de regeling stemt de airco af op temperatuur en beschikbare energie.</dd>
+                </div>
+              </dl>
+              <a class="text-link project-link" href="Hobby.html">Bekijk de technische uitleg <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="project-card">
+              <span class="detail-card-label">Stage · netwerkontwerp</span>
+              <h3>Een netwerk overzichtelijk indelen</h3>
+              <dl class="project-facts">
+                <div>
+                  <dt>De uitdaging</dt>
+                  <dd>Een netwerkvernieuwing voorbereiden en cameraverkeer logisch scheiden.</dd>
+                </div>
+                <div>
+                  <dt>Mijn bijdrage</dt>
+                  <dd>Meewerken aan het IP-plan en een netwerkschema met een apart netwerksegment voor camera’s.</dd>
+                </div>
+                <div>
+                  <dt>Techniek &amp; resultaat</dt>
+                  <dd>IP-adressering, VLAN’s en netwerkapparatuur. Het ontwerp en de documentatie maakten de indeling en aansluitingen duidelijker.</dd>
+                </div>
+              </dl>
+              <a class="text-link project-link" href="Sawndlite.html">Meer over deze stage <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="project-card">
+              <span class="detail-card-label">Stage · beveiliging &amp; service</span>
+              <h3>Installatie testen en problemen uitzoeken</h3>
+              <dl class="project-facts">
+                <div>
+                  <dt>De uitdaging</dt>
+                  <dd>Een gasdetectie-installatie voorbereiden voor keuring en de normale bedrijfsmodus herstellen.</dd>
+                </div>
+                <div>
+                  <dt>Mijn bijdrage</dt>
+                  <dd>Een triggerschema in Trikker uitgewerkt en samen met een keurder de centrale getest. Ook heb ik een probleem met donkere camerabeelden gesignaleerd.</dd>
+                </div>
+                <div>
+                  <dt>Techniek &amp; resultaat</dt>
+                  <dd>Trikker, alarm- en gasdetectie, CCTV en systematisch foutzoeken. Het schema was klaar voor de keuring en voor de camera-opstelling formuleerde ik een concrete aanbeveling voor verbetering.</dd>
+                </div>
+              </dl>
+              <a class="text-link project-link" href="TSC-Security.html">Meer over mijn beveiligingswerk <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <div class="github-projects" aria-labelledby="github-projects-title">
+            <div>
+              <p class="eyebrow">Zelfstandig leren programmeren</p>
+              <h3 id="github-projects-title">Ook te bekijken op GitHub</h3>
+              <p>Mijn Python-calculator bevat reken-, elektriciteits- en subnetberekeningen. Daarnaast maakte ik modelgerichte Android-tools met Bash en ADB.</p>
+            </div>
+            <div class="github-project-links">
+              <a href="https://github.com/kwintens/Python-Caculator" target="_blank" rel="noopener noreferrer">Python-calculator <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/kwintens/Motorola-G8-Power-Lite-Debloat" target="_blank" rel="noopener noreferrer">Android ADB-script <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/kwintens" target="_blank" rel="noopener noreferrer">Alle projecten <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="github-project-note">Het Android-script is toestelgebonden en kan app-gegevens wissen. Controleer de code en maak een back-up voordat je zulke scripts uitvoert.</p>
+          </div>
         </div>
-        <ul class="focus-list">
-          <li>Netwerken</li>
-          <li>Linux &amp; Windows</li>
-          <li>Python · basis</li>
-          <li>Beveiligingssystemen</li>
-          <li>Elektrische installaties</li>
-          <li>Solderen &amp; schema’s</li>
-        </ul>
       </section>
+
+      <section class="technical-section skills-section" id="techniek" aria-labelledby="techniek-titel">
+        <div class="section-wrap">
+          <div class="skills-heading">
+            <div>
+              <p class="eyebrow">Skills &amp; tools</p>
+              <h2 id="techniek-titel">Techniek die ik graag inzet.</h2>
+            </div>
+            <button class="skills-pause" type="button" aria-pressed="false">Animatie pauzeren</button>
+          </div>
+          <ul class="skills-overview" aria-label="Kerngebieden">
+            <li>
+              <strong>Netwerken &amp; systemen</strong>
+              <span>IP, VLAN, camera’s, Linux, Windows, UniFi en MikroTik</span>
+            </li>
+            <li>
+              <strong>Installaties &amp; beveiliging</strong>
+              <span>KNX, elektrische schema’s, alarmen en camerabewaking</span>
+            </li>
+            <li>
+              <strong>Software &amp; IoT</strong>
+              <span>Python, MQTT, automatisering en energiebeheer</span>
+            </li>
+          </ul>
+          <p class="skills-intro">Klik op een logo voor een korte uitleg van mijn kennis en ervaring.</p>
+          <div class="skills-carousel" role="region" aria-label="Overzicht van technische vaardigheden">
+            <div class="skills-track">
+              <div class="skills-group" id="skills-primary">
+                <button class="skill-button" type="button" data-skill="Linux" data-description="Linux is een besturingssysteem. Ik werk met de terminal, beheer bestanden en instellingen en onderzoek eenvoudige systeem- en netwerkproblemen.">
+                  <img src="../media/Logos/linux-logo.jpg" alt="">
+                  <span>Linux</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="UniFi" data-description="UniFi is een platform om netwerkapparatuur te beheren. Ik kan basisinstellingen van wifi-netwerken en verbonden netwerktoestellen configureren.">
+                  <img src="../media/Logos/UniFi-Logo.png" alt="">
+                  <span>UniFi</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="MikroTik" data-description="MikroTik maakt netwerkrouters. Ik heb basiskennis van routerconfiguratie en kan netwerkverbindingen en instellingen controleren.">
+                  <img src="../media/Logos/Microtik-Logo.png" alt="">
+                  <span>MikroTik</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="KNX" data-description="KNX is een standaard voor gebouwautomatisering. Ik heb KNX-componenten aangesloten en functies zoals verlichting geprogrammeerd.">
+                  <img src="../media/Logos/KNX-Logo.png" alt="">
+                  <span>KNX</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="Windows" data-description="Windows is een besturingssysteem voor pc’s. Ik installeer en configureer computers, stel software in en los veelvoorkomende problemen op.">
+                  <img src="../media/Logos/Windows-Logo.png" alt="">
+                  <span>Windows</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="Python" data-description="Python is een programmeertaal. Ik schrijf en pas scripts en programma’s aan, onder andere voor mijn calculatorproject en IoT-toepassingen.">
+                  <img src="../media/Logos/Python-Logo.jpg" alt="">
+                  <span>Python</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="MQTT" data-description="MQTT is een licht berichtenprotocol voor IoT. Ik gebruik topics en een broker om meetgegevens tussen apparaten en software uit te wisselen.">
+                  <img src="../media/Logos/MQTT-LOGO.png" alt="">
+                  <span>MQTT</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="Shinobi NVR" data-description="Shinobi is software voor camerabewaking en netwerkopnames. Ik kan camera’s beheren en livebeelden en opnames bekijken.">
+                  <img src="../media/Logos/Shinobi-nvr.png" alt="">
+                  <span>Shinobi NVR</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="See Electrical" data-description="See Electrical is software voor elektrische schema’s. Ik kan schema’s lezen, opstellen en aanpassen.">
+                  <img src="../media/Logos/see-electrical-software-logo.png" alt="">
+                  <span>See Electrical</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="ProfiCAD" data-description="ProfiCAD is tekenprogramma voor elektrische schema’s. Ik kan er installaties overzichtelijk mee uitwerken.">
+                  <img src="../media/Logos/Proficad-software-Logo.png" alt="">
+                  <span>ProfiCAD</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="Fusion 360" data-description="Fusion 360 is CAD-software voor 3D-ontwerp. Ik gebruik het om eenvoudige onderdelen en technische ideeën uit te werken.">
+                  <img src="../media/Logos/Fusion-Logo.png" alt="">
+                  <span>Fusion 360</span>
+                </button>
+                <button class="skill-button" type="button" data-skill="Android &amp; ADB" data-description="Android is een mobiel besturingssysteem; ADB is een hulpmiddel om ermee te communiceren. Ik maakte hiermee een script om apps op een eigen toestel te beheren.">
+                  <img src="../media/Logos/Android-Logo.png" alt="">
+                  <span>Android &amp; ADB</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <aside class="skills-github">
+            <div>
+              <h3>Mijn profiel op GitHub</h3>
+              <p>Bekijk mijn code en persoonlijke projecten.</p>
+            </div>
+            <a class="text-link" href="https://github.com/kwintens" target="_blank" rel="noopener noreferrer">
+              Bekijk mijn GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <dialog class="skill-dialog" aria-labelledby="skill-dialog-title">
+        <button class="skill-dialog-close" type="button" aria-label="Sluit de skill-uitleg">×</button>
+        <img class="skill-dialog-image" src="" alt="">
+        <div>
+          <p class="eyebrow">Skill &amp; ervaring</p>
+          <h2 id="skill-dialog-title"></h2>
+          <p class="skill-dialog-description"></p>
+        </div>
+      </dialog>
 
       <section class="contact-section section-wrap" id="contact">
         <p class="eyebrow">Contact</p>
-        <h2>Nieuwsgierig?<br>Stel me een vraag.</h2>
-        <p class="contact-copy">Ik vertel je graag meer over mijn ervaring.</p>
+        <h2>Zoek je een praktische IoT-technieker?</h2>
+        <p class="contact-copy">Ik vertel je graag meer over mijn projecten, opleiding en ervaring.</p>
         <a class="button button-light" href="mailto:kwinten.stouffs@outlook.com">
-          kwinten.stouffs@outlook.com <span aria-hidden="true">↗</span>
+          Mail Kwinten <span aria-hidden="true">↗</span>
         </a>
+        <a class="contact-cv-link" href="CV.html">Bekijk mijn cv</a>
       </section>
     </main>
 
@@ -183,5 +360,6 @@
       <p>Afgestudeerd IoT-technieker · Howest · VTI Ieper</p>
       <a href="#home">Terug naar boven ↑</a>
     </footer>
+    <script defer src="../js/skills.js"></script>
   </body>
 </html>
